@@ -186,6 +186,7 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
 .uh-info{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 @media (max-width:760px){.hv-grid{grid-template-columns:1fr}.uh-name{font-size:1.15rem}}
 
+body.v-unit #f-sum{display:none}
 /* ===== 教師用 ===== */
 .lead a{color:var(--accent);font-weight:700}
 .tbar{position:sticky;top:0;z-index:5;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);box-shadow:0 2px 6px rgba(0,0,0,.06)}
@@ -285,6 +286,7 @@ tr.card:has(.pick input:checked) td{background:var(--accent-soft)}
       <ul>
         <li>問題の「選ぶ」にチェックを入れると、<b>提示モード</b>（プロジェクターで1問ずつ映す）や、<b>ワークシートの印刷</b>（A4横・右側の解説を切り取って配る）に使えます。</li>
         <li>各問題の「提示」を押すと、その問題をすぐに映せます。</li>
+        <li>はじめに単元を選ぶと、その単元の問題だけが表示されます。「すべての問題（一覧）」では、今までどおり全部の問題から選べます。</li>
         <li>「絞り込み ▼」から、科目・分野・難易度などで問題を絞り込めます。</li>
       </ul>
       <p>生徒用のページ：<a href="../">身のまわりから考える物理</a>（このページのリンクは、生徒には伝えないでください）</p>
@@ -654,8 +656,10 @@ readHash();
 /* ===== 教師用 ===== */
 let vis=[];
 const PK='cbp-teacher-picked';
-const picked=new Set((()=>{try{return JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){return []}})().filter(i=>D[i]&&D[i][5]!=='コラム'));
-function savePicked(){try{localStorage.setItem(PK,JSON.stringify([...picked]))}catch(e){}}
+// 問題を追加しても選んだ問題がずれないよう、「科目|テーマ」で保存する（古い番号形式の保存は読み捨てる）
+const pkey=i=>D[i][0]+'|'+D[i][6];
+const picked=new Set((()=>{try{const a=JSON.parse(localStorage.getItem(PK+'-v2')||'[]');return D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム'&&a.includes(pkey(i)))}catch(e){return []}})());
+function savePicked(){try{localStorage.setItem(PK+'-v2',JSON.stringify([...picked].map(pkey)))}catch(e){}}
 const pkCount=document.getElementById('pk-count'),tbMsg=document.getElementById('tb-msg');
 function updPk(){pkCount.textContent='選んだ問題：'+picked.size+'題';tbMsg.textContent=''}
 function pickedInOrder(){return order().filter(i=>picked.has(i))}
