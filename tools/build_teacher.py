@@ -100,6 +100,7 @@ rep('\n<script>\n', OVERLAY + '\n<script>\n')
 
 CSS = '''
 body.v-unit #f-sum{display:none}
+.fbar{display:none!important}
 /* ===== 教師用 ===== */
 .lead a{color:var(--accent);font-weight:700}
 .tbar{position:sticky;top:0;z-index:5;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);box-shadow:0 2px 6px rgba(0,0,0,.06)}

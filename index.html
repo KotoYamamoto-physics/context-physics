@@ -184,6 +184,49 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
 .uh-name{font-family:var(--f-display);font-weight:800;font-size:1.3rem;line-height:1.35}
 .uh-info{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 @media (max-width:760px){.hv-grid{grid-template-columns:1fr}.uh-name{font-size:1.15rem}}
+.howto>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.howto>summary::-webkit-details-marker{display:none}
+.howto>summary span{font-weight:400;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.howto[open]>summary span{font-size:0}.howto[open]>summary span::after{content:"閉じる ▲";font-size:.85rem}
+.howto[open]{display:grid;gap:6px}
+.fbar{display:none;align-items:center;gap:10px;flex-wrap:wrap}
+body.v-unit .fbar{display:flex}
+.fb-btn{font:inherit;font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+.fb-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.fb-sum{font-size:.82rem;color:var(--muted)}
+body.v-unit:not(.fopen) .wrap>.controls{display:none}
+.pbar{display:flex}.pbar i.rv{background:var(--warn,#d98a1c)}
+.hv-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.8rem;color:var(--muted)}
+.hv-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--accent)}
+.hv-legend i.rv{background:var(--warn,#d98a1c)}.hv-legend b{margin-left:auto;color:var(--accent)}
+.hv-cont{display:grid;gap:2px;text-align:left;font:inherit;width:100%;cursor:pointer;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 14px}
+.hv-cont .t{font-size:.78rem;opacity:.85}.hv-cont .n{font-weight:700;font-size:1.02rem}.hv-cont .pbar{background:rgba(255,255,255,.3)}.hv-cont .pbar i{background:#fff}.hv-cont .pbar i.rv{background:#ffd08a}
+.hv-cont .go{display:flex;justify-content:space-between;font-size:.8rem}
+.hv-today{display:grid;gap:2px;text-align:left;font:inherit;color:var(--fg);width:100%;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.hv-today .t{font-size:.78rem;color:var(--muted)}.hv-today .n{font-weight:700}.hv-today .s{font-size:.8rem;color:var(--accent);font-weight:700}
+.unit-b .cmp{font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.st-lab{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.st-lab.ok{background:var(--accent);color:var(--surface)}.st-lab.rv{background:color-mix(in srgb,var(--warn,#d98a1c) 18%,var(--surface));color:var(--warn,#b36d0c);border:1px solid var(--warn,#d98a1c)}
+tr.card.review td{background:color-mix(in srgb,var(--warn,#d98a1c) 7%,var(--surface))}
+.memo{margin-top:8px;display:grid;gap:4px}
+.memo-b{font:inherit;font-size:.82rem;font-weight:700;color:var(--accent);background:var(--surface);border:1.5px dashed var(--accent);border-radius:999px;padding:3px 12px;cursor:pointer;justify-self:start}
+.memo label{font-size:.8rem;font-weight:700;color:var(--accent)}
+.memo textarea{font:inherit;font-size:.9rem;width:100%;min-height:4.5em;resize:vertical;border:1.5px dashed var(--accent);border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--fg)}
+.memo small{font-size:.72rem;color:var(--muted);text-align:right}
+.judge{display:grid;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.judge p{margin:0;font-size:.82rem;color:var(--muted)}
+.judge .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:460px}
+.jb{font:inherit;font-weight:700;border-radius:10px;padding:9px 6px;cursor:pointer}
+.jb.ok{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent)}.jb.ok[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.jb.rv{background:var(--surface);color:var(--warn,#b36d0c);border:1.5px solid var(--warn,#d98a1c)}.jb.rv[aria-pressed="true"]{background:var(--warn,#d98a1c);color:#fff}
+.jb.nx{background:var(--band);color:var(--accent);border:1px solid var(--band);max-width:460px}
+tr.card.flash td{animation:fl 1.6s}@keyframes fl{0%{box-shadow:inset 0 0 0 3px var(--accent)}100%{box-shadow:none}}
+.cmp-ov{position:fixed;inset:0;z-index:50;background:rgba(20,30,26,.5);display:grid;place-items:center;padding:20px}
+.cmp-box{background:var(--surface);color:var(--fg);border-radius:18px;padding:24px 20px;max-width:360px;width:100%;text-align:center;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.cmp-box .st{font-size:1.8rem;color:var(--star,#c98a00)}.cmp-box .big{font-size:1.9rem;font-weight:900;color:var(--accent)}
+.cmp-box p{margin:0;font-size:.92rem;line-height:1.7}
+.hv-note{font-size:.75rem;color:var(--muted);margin:2px 2px 0;line-height:1.6}
 </style>
 
 <div class="wrap">
@@ -191,10 +234,11 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
     <h1><span class="nb">身のまわりから考える物理</span>　<span class="nb">物理基礎・物理</span></h1>
     <div class="lead">
       <p>身のまわりの「なぜ？」を、物理で考える問題集です。</p>
+      <details class="howto" id="howto"><summary>使い方・★の意味・ホーム画面への追加<span>開く ▼</span></summary>
       <p class="home"><b>📱 ホーム画面に追加しよう</b>　アプリのように、すぐに開けるようになります。<br>
         <span class="nb">iPhone：共有ボタン（□に↑）→「ホーム画面に追加」</span>　<span class="nb">Android：右上の「︙」→「ホーム画面に追加」</span></p>
       <ul>
-        <li>まず自分の予想と理由を考え、ノートに書いてから「解答・解説を見る」を押しましょう。</li>
+        <li>まず自分の予想と理由を考え、問題の下の「予想メモ」かノートに書いてから「解答・解説を見る」を押しましょう。</li>
         <li>選択肢のある問題も、はじめは選択肢を隠してあります。自分の言葉で予想してから「選択肢を見る」を押しましょう。</li>
         <li>授業で学んだことを使って、説明し直してみることも大切です。</li>
       </ul>
@@ -203,10 +247,12 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
       <p>下の一覧から<b>学習している単元</b>を選びましょう。『総合物理』で学ぶ人は、「すべての問題（一覧）」を開いて、並び順を「分野ごと」にすると便利です。</p>
       <p>ところどころにある<b>「コラム」</b>は、物理が身のまわりや最先端の研究でどう生きているかを紹介する読み物です。</p>
       <p class="cond">特に断りのない限り、重力加速度 g = 9.8 m/s²、音速 340&nbsp;m/s とします。</p>
+      </details>
     </div>
   </header>
   <section class="home-v" id="home" aria-label="単元を選ぶ"></section>
   <div class="uhead" id="uhead"></div>
+  <div class="fbar" id="fbar"><button class="fb-btn" id="fb-tg" aria-expanded="false">絞り込み ▼</button><span class="fb-sum" id="fb-sum"></span></div>
   <div class="controls">
     <span class="ctl-label">並び順</span>
     <div class="seg" role="group" aria-label="並び順">
@@ -237,9 +283,10 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
     <button class="unused-toggle" id="c-tg" aria-pressed="true">コラムも表示</button>
     <button class="unused-toggle" id="ch-tg" aria-pressed="false">選択肢をはじめから表示</button>
     <div class="seg" role="group" aria-label="解いた問題" id="t-seg">
-      <button data-t="all" aria-pressed="true">解いた・解いていない両方</button>
-      <button data-t="todo" aria-pressed="false">まだ解いていない</button>
-      <button data-t="done" aria-pressed="false">✓ 解いた</button>
+      <button data-t="all" aria-pressed="true">すべて</button>
+      <button data-t="todo" aria-pressed="false">まだ解けていない</button>
+      <button data-t="rev" aria-pressed="false">↻ あとで復習</button>
+      <button data-t="done" aria-pressed="false">✓ 解けた</button>
     </div>
     <input type="search" id="q" placeholder="キーワードで絞り込み" aria-label="キーワードで絞り込み">
     <span class="count" id="count"></span>
@@ -392,7 +439,13 @@ const shownCh=new Set();
 const SHOW_DONE=true,DK='cbp-solved';let dview='all';
 const done=new Set((()=>{try{return JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){return []}})());
 const dkey=r=>r[0]+'|'+r[6];
-function saveDone(){try{localStorage.setItem(DK,JSON.stringify([...done]))}catch(e){}}
+function saveDone(){try{localStorage.setItem(DK,JSON.stringify([...done]));localStorage.setItem(RK,JSON.stringify([...rev]))}catch(e){}}
+const RK='cbp-review',MK='cbp-memo',LK='cbp-last';
+const rev=new Set((()=>{try{return JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){return []}})());
+const memo=(()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')}catch(e){return {}}})();
+function saveMemo(){try{localStorage.setItem(MK,JSON.stringify(memo))}catch(e){}}
+function setState(i,st){const k=dkey(D[i]);done.delete(k);rev.delete(k);if(st==='ok')done.add(k);if(st==='rv')rev.add(k);saveDone()}
+const stOf=i=>{const k=dkey(D[i]);return done.has(k)?'ok':rev.has(k)?'rv':''};
 const opened=new Set(),thought=new Set();
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function ansCell(i){
@@ -402,9 +455,15 @@ function ansCell(i){
 function gate(i){
   return `<div class="gate" role="group" aria-label="確認"><span><b>開く前に確認しよう</b><br>自分の予想と、その理由をしっかり考えましたか？ ノートに書いてから開きましょう。</span><span class="row"><button class="yes" data-act="yes" data-i="${i}">考えた。開く</button><button data-act="no" data-i="${i}">もう少し考える</button></span></div>`;
 }
+function memoHtml(i){const k=dkey(D[i]),v=memo[k]||'';
+  if(!v&&!opened.has(i)&&!memoOpen.has(i))return `<div class="memo" id="mm-${i}"><button class="memo-b" data-act="memo" data-i="${i}">✎ 予想・理由をメモする</button></div>`;
+  return `<div class="memo" id="mm-${i}"><label for="mt-${i}">✎ 自分の予想・理由のメモ</label><textarea id="mt-${i}" data-memo="${i}" placeholder="例：〜だと思う。なぜなら…">${esc(v)}</textarea><small>この端末に保存されます</small></div>`}
+const memoOpen=new Set();
+function judgeHtml(i){if(!SHOW_DONE)return '';const st=stOf(i),nx=nextTodo(i);
+  return `<div class="judge" id="jg-${i}"><p>解説を読んだら、どちらかを押そう</p><div class="two"><button class="jb ok" data-act="judge" data-st="ok" data-i="${i}" aria-pressed="${st==='ok'}">✓ 解けた！</button><button class="jb rv" data-act="judge" data-st="rv" data-i="${i}" aria-pressed="${st==='rv'}">↻ もう一度やる</button></div>${nx>=0?`<button class="jb nx" data-act="next" data-i="${nx}">次のまだ解けていない問題へ →　No.${D[nx][13]}</button>`:`<p>${st==='ok'?`この${typeof unit==='number'?'単元':'一覧'}の問題は、すべて解けました！`:`この${typeof unit==='number'?'単元':'一覧'}で、まだ解けていない問題はこれだけです。`}</p>`}</div>`}
 function reveal(i){
   const r=D[i];
-  return `<tr class="reveal" id="rv-${i}"><td colspan="${NC}"><div class="rv"><div><h4>模範解答</h4><p class="a">${esc(r[9])}</p></div><div><h4>解説</h4><p>${esc(r[10])}</p>${FIG[r[6]+'#解答']?`<figure class="fig" style="max-width:340px">${FIG[r[6]+'#解答']}</figure>`:''}</div></div></td></tr>`;
+  return `<tr class="reveal" id="rv-${i}"><td colspan="${NC}"><div class="rv"><div><h4>模範解答</h4><p class="a">${esc(r[9])}</p></div><div><h4>解説</h4><p>${esc(r[10])}</p>${FIG[r[6]+'#解答']?`<figure class="fig" style="max-width:340px">${FIG[r[6]+'#解答']}</figure>`:''}</div></div>${judgeHtml(i)}</td></tr>`;
 }
 function order(){
   const ix=D.map((r,i)=>i);
@@ -415,40 +474,55 @@ const UN=[];D.forEach((r,i)=>{if(r[0]==='物理基礎'||r[0]==='物理'){let u=U
 UN.forEach(u=>{u.q=u.ix.filter(i=>D[i][5]!=='コラム');const ns=u.q.map(i=>D[i][13]);u.lo=Math.min(...ns);u.hi=Math.max(...ns)});
 let unit=null,hsub='物理基礎';
 const ndone=ix=>ix.filter(i=>done.has(dkey(D[i]))).length;
-const bar=(d,n)=>`<div class="pbar"><i style="width:${n?Math.round(d/n*100):0}%"></i></div>`;
+const nrev=ix=>ix.filter(i=>rev.has(dkey(D[i]))).length;
+const bar=(d,n,r=0)=>`<div class="pbar"><i style="width:${n?d/n*100:0}%"></i><i class="rv" style="width:${n?r/n*100:0}%"></i></div>`;
+const ukey=u=>u.s+'|'+u.b+'|'+u.m;
+function nextTodo(i){const list=typeof unit==='number'?UN[unit].q:order().filter(j=>D[j][5]!=='コラム');const p=list.indexOf(i);for(let k=1;k<=list.length;k++){const j=list[(p+k)%list.length];if(j!==i&&!done.has(dkey(D[j])))return j}return -1}
+function todayQ(){const c=D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム'&&!done.has(dkey(D[i])));if(!c.length)return -1;const d=new Date(),t=d.getFullYear()*400+d.getMonth()*32+d.getDate();let h=t;for(let k=0;k<3;k++)h=(h*1103515245+12345)%2147483648;return c[h%c.length]}
+const unitOf=i=>UN.findIndex(u=>u.ix.includes(i));
+let jump=null;
+function goQ(i){const u=unitOf(i);jump=i;if(u===unit){render();doJump()}else go(u)}
+function doJump(){if(jump===null)return;const i=jump;jump=null;let tr=document.getElementById('q-'+i);if(!tr&&(dview!=='all'||lv!=='0'||kw)){dview='all';lv='0';kw='';document.getElementById('q').value='';document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));render0();tr=document.getElementById('q-'+i)}if(!tr)return;setTimeout(()=>{const y=tr.getBoundingClientRect().top+window.scrollY-12;window.scrollTo(0,y);tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash')},30)}
 function renderHome(){
   const all=D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム');
   let h='';
-  if(SHOW_DONE){const d=ndone(all);h+=`<div class="hv-all"><div class="hv-top"><span>全体の進み具合</span><span class="hv-n">${d} / ${all.length} 問</span></div>${bar(d,all.length)}</div>`}
-  h+=`<p class="note" style="max-width:none">学習している単元を選ぶと、その単元の問題に移ります。</p>`;
+  if(SHOW_DONE){
+    let lk=null;try{lk=localStorage.getItem(LK)}catch(e){}
+    const lu=UN.findIndex(u=>ukey(u)===lk);
+    if(lu>=0){const u=UN[lu],n=u.q.length,d=ndone(u.q),r=nrev(u.q);h+=`<button class="hv-cont" data-cont="${lu}"><span class="t">前回の続き</span><span class="n">${esc(u.s)}　${esc(u.m||u.b)}</span>${bar(d,n,r)}<span class="go"><span>解けた ${d} / ${n}</span><span>${d===n?'もう一度見る →':'続きから →'}</span></span></button>`}
+    const tq=todayQ();
+    if(tq>=0)h+=`<button class="hv-today" data-q="${tq}"><span class="t">今日の1問（まだ解けていない問題から）</span><span class="n">No.${D[tq][13]}　${esc(D[tq][6])}</span><span class="s">この問題を解く →</span></button>`;
+  }else h+=`<p class="note" style="max-width:none">単元を選ぶと、その単元の問題に移ります。</p>`;
   h+=`<div class="hv-tabs">${['物理基礎','物理'].map(s=>`<button data-hs="${s}" aria-pressed="${hsub===s}">${s}</button>`).join('')}<button data-hs="all" aria-pressed="false">すべての問題（一覧）</button></div>`;
   const us=UN.map((u,k)=>[u,k]).filter(([u])=>u.s===hsub);
   const tq=us.reduce((a,[u])=>a+u.q.length,0),td=us.reduce((a,[u])=>a+ndone(u.q),0);
+  if(SHOW_DONE){const d=ndone(all),r=nrev(all);h+=`<div class="hv-legend"><span><i></i>解けた</span><span><i class="rv"></i>あとで復習</span><b>全体 ${d} / ${all.length} 問</b></div>`}
   h+=`<div class="hv-subj">${hsub}<span>${SHOW_DONE?td+' / ':''}${tq} ${SHOW_DONE?'問':'題'}</span></div>`;
   let cur=null,grid='';
   const flush=()=>{if(grid)h+=`<div class="hv-grid">${grid}</div>`;grid=''};
   us.forEach(([u,k])=>{
     if(u.m&&u.b!==cur){flush();h+=`<div class="hv-hen">${esc(u.b)}</div>`}cur=u.b;
-    const n=u.q.length,d=ndone(u.q),pc=n?Math.round(d/n*100):0;
-    grid+=`<button class="unit-b${SHOW_DONE&&n&&d===n?' full':''}" data-u="${k}"><span class="top"><span class="nm">${esc(u.m||u.b)}</span><span class="ct">${SHOW_DONE?d+' / ':''}${n}${SHOW_DONE?'':' 題'}</span></span>${SHOW_DONE?bar(d,n):''}<span class="sub">No.${u.lo}〜${u.hi}${SHOW_DONE&&pc?'　'+pc+'%':''}</span></button>`;
+    const n=u.q.length,d=ndone(u.q),rv=nrev(u.q),pc=n?Math.round(d/n*100):0,full=SHOW_DONE&&n&&d===n;
+    grid+=`<button class="unit-b${full?' full':''}" data-u="${k}"><span class="top"><span class="nm">${esc(u.m||u.b)}${full?'<span class="cmp">コンプリート</span>':''}</span><span class="ct">${SHOW_DONE?d+' / ':''}${n}${SHOW_DONE?'':' 題'}</span></span>${SHOW_DONE?bar(d,n,rv):''}<span class="sub">No.${u.lo}〜${u.hi}${SHOW_DONE&&pc?'　'+pc+'%':''}${SHOW_DONE&&rv?'　あとで復習 '+rv+'問':''}</span></button>`;
   });
   flush();
+  if(SHOW_DONE)h+=`<p class="hv-note">※「解けた」「あとで復習」の記録と予想メモは、この端末のこのブラウザ（アプリ）に保存されます。機種を変えたり、Safari とホーム画面のアイコンを使い分けたりすると、別々の記録になります。</p>`;
   document.getElementById('home').innerHTML=h;
 }
 function renderHead(){
   const el=document.getElementById('uhead');
   if(unit==='all'){el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span class="uh-path">すべての問題を表示しています</span></div>`;return}
   const u=UN[unit],n=u.q.length,d=ndone(u.q);
-  el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span><button class="uh-btn" data-go="${unit-1}"${unit>0?'':' disabled'}>← 前の単元</button> <button class="uh-btn" data-go="${unit+1}"${unit<UN.length-1?'':' disabled'}>次の単元 →</button></span></div><div class="uh-path">${esc(u.s)}${u.m?'　'+esc(u.b):''}</div><div class="uh-name">${esc(u.m||u.b)}</div>${SHOW_DONE?bar(d,n)+`<div class="uh-info"><span>解いた問題 ${d} / ${n}</span><span>No.${u.lo}〜${u.hi}</span></div>`:`<div class="uh-info"><span>${n}題</span><span>No.${u.lo}〜${u.hi}</span></div>`}`;
+  el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span><button class="uh-btn" data-go="${unit-1}"${unit>0?'':' disabled'}>← 前の単元</button> <button class="uh-btn" data-go="${unit+1}"${unit<UN.length-1?'':' disabled'}>次の単元 →</button></span></div><div class="uh-path">${esc(u.s)}${u.m?'　'+esc(u.b):''}</div><div class="uh-name">${esc(u.m||u.b)}</div>${SHOW_DONE?bar(d,n,nrev(u.q))+`<div class="uh-info"><span>解けた ${d}${nrev(u.q)?'・復習 '+nrev(u.q):''} / ${n}</span><span>No.${u.lo}〜${u.hi}</span></div>`:`<div class="uh-info"><span>${n}題</span><span>No.${u.lo}〜${u.hi}</span></div>`}`;
 }
 function setView(){
   const b=document.body.classList;b.toggle('v-home',unit===null);b.toggle('v-unit',typeof unit==='number');b.toggle('v-all',unit==='all');
 }
 function readHash(){const h=location.hash;const m=h.match(/^#u(\d+)$/);unit=m&&UN[+m[1]]?+m[1]:h==='#all'?'all':null;if(typeof unit==='number')hsub=UN[unit].s}
 function go(u){const h=u===null?'':u==='all'?'#all':'#u'+u;if(location.hash===h||(!h&&!location.hash)){readHash();render();return}if(h)location.hash=h;else history.pushState(null,'',location.pathname+location.search),readHash(),render(),window.scrollTo(0,0)}
-window.addEventListener('hashchange',()=>{readHash();render();window.scrollTo(0,0)});
-window.addEventListener('popstate',()=>{readHash();render()});
-document.getElementById('home').addEventListener('click',e=>{const t=e.target.closest('[data-hs],[data-u]');if(!t)return;if(t.dataset.u!==undefined)return go(+t.dataset.u);if(t.dataset.hs==='all')return go('all');hsub=t.dataset.hs;renderHome()});
+window.addEventListener('hashchange',()=>{const j=jump;readHash();window.scrollTo(0,0);jump=j;render()});
+window.addEventListener('popstate',()=>{if(location.hash)return;readHash();render()});
+document.getElementById('home').addEventListener('click',e=>{const t=e.target.closest('[data-hs],[data-u],[data-cont],[data-q]');if(!t)return;if(t.dataset.q!==undefined)return goQ(+t.dataset.q);if(t.dataset.cont!==undefined){const u=+t.dataset.cont;const f=UN[u].q.find(i=>!done.has(dkey(D[i])));if(f!==undefined)return goQ(f);return go(u)}if(t.dataset.u!==undefined)return go(+t.dataset.u);if(t.dataset.hs==='all')return go('all');hsub=t.dataset.hs;renderHome()});
 document.getElementById('uhead').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t||t.disabled)return;const g=t.dataset.go;go(g==='home'?null:+g)});
 document.querySelectorAll('[data-o],[data-s],[data-d]').forEach(b=>b.closest('.seg').classList.add('hide-u'));
 document.querySelectorAll('.ctl-label').forEach(x=>x.classList.add('hide-u'));
@@ -456,8 +530,13 @@ function render(){
   setView();
   if(unit===null){renderHome();return}
   renderHead();
+  if(typeof unit==='number'){try{localStorage.setItem(LK,ukey(UN[unit]))}catch(e){}}
   render0();
+  updFb();
+  doJump();
 }
+function updFb(){const a=[];if(lv!=='0')a.push('★'.repeat(+lv));if(dview!=='all')a.push({todo:'まだ解けていない',rev:'あとで復習',done:'解けた'}[dview]);if(!showCol)a.push('コラムなし');if(chAll)a.push('選択肢を表示');if(kw)a.push('「'+kw+'」');document.getElementById('fb-sum').textContent=a.length?'条件：'+a.join('・'):'すべての問題を表示中'}
+document.getElementById('fb-tg').addEventListener('click',e=>{const o=document.body.classList.toggle('fopen');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'絞り込み ▲':'絞り込み ▼'});
 function render0(){
   let html='',lastB='',lastM='',n=0,nc=0;
   order().forEach(i=>{
@@ -473,7 +552,7 @@ function render0(){
     const isCol=f==='コラム';
     if(isCol&&!showCol)return;
     if(lv!=='0'&&(isCol||r[14]!==+lv))return;
-    if(dview!=='all'&&(isCol||(dview==='todo')===done.has(dkey(r))))return;
+    if(dview!=='all'&&(isCol||(dview==='todo'&&done.has(dkey(r)))||(dview==='done'&&!done.has(dkey(r)))||(dview==='rev'&&!rev.has(dkey(r)))))return;
     if(kw&&![b0,m0,el0,g[0],g[1],g[2],th,q,ch.join(' '),isCol?a:''].join(' ').includes(kw))return;
     const bk=fld?b:s+b;
     if(uv){}else if(bk!==lastB){html+=`<tr class="big"><td colspan="${NC}">${fld?'':esc(s)+'　'}${esc(b)}</td></tr>`;lastB=bk;lastM=''}
@@ -482,11 +561,12 @@ function render0(){
     n++;
     const chHtml=ch.length&&!(chAll||shownCh.has(i))?`<button class="chbtn" data-act="showch" data-i="${i}">選択肢を見る</button><span class="chnote">まず自分の言葉で予想と理由を考えてから</span>`:ch.length?`<ol>${ch.map((c,j)=>`<li data-l="${'アイウエ'[j]}">${esc(c)}</li>`).join('')}</ol>`:'<span class="none">なし（自由に答える）</span>';
     const badge=s==='物理基礎'?'<span class="kb kb-k">物理基礎</span>':'<span class="kb kb-p">物理</span>';
-    html+=`<tr class="card${SHOW_DONE&&done.has(dkey(r))?' solved':''}"><td class="no">${String(r[13]).padStart(3,'0')}<br>${badge}</td><td class="el">${esc(el)}</td><td class="fm"><span class="chip f-${f}">${FL[f]}</span><span class="stars" title="難易度">${'★'.repeat(r[14])}<span class="off">${'★'.repeat(3-r[14])}</span></span></td><td class="theme">${esc(th)}${SHOW_DONE?`<button class="done" data-act="done" data-i="${i}" aria-pressed="${done.has(dkey(r))}">${done.has(dkey(r))?'✓ 解いた':'解いたらチェック'}</button>`:''}</td><td class="q">${esc(q)}${FIG[th]?`<figure class="fig">${FIG[th]}</figure>`:''}</td><td class="ch" id="ch-${i}">${chHtml}</td><td class="ansc" id="ac-${i}">${ansCell(i)}</td></tr>`;
+    const st=SHOW_DONE?stOf(i):'';
+    html+=`<tr class="card${st==='ok'?' solved':st==='rv'?' review':''}" id="q-${i}"><td class="no">${String(r[13]).padStart(3,'0')}<br>${badge}</td><td class="el">${esc(el)}</td><td class="fm"><span class="chip f-${f}">${FL[f]}</span><span class="stars" title="難易度">${'★'.repeat(r[14])}<span class="off">${'★'.repeat(3-r[14])}</span></span></td><td class="theme">${esc(th)}${st==='ok'?'<span class="st-lab ok">✓ 解けた</span>':st==='rv'?'<span class="st-lab rv">↻ あとで復習</span>':''}</td><td class="q">${esc(q)}${FIG[th]?`<figure class="fig">${FIG[th]}</figure>`:''}</td><td class="ch" id="ch-${i}">${chHtml}</td><td class="ansc">${SHOW_DONE?memoHtml(i):''}<div id="ac-${i}">${ansCell(i)}</div></td></tr>`;
     if(opened.has(i))html+=reveal(i);
   });
   tb.innerHTML=html||`<tr><td colspan="${NC}">該当する問題がありません。条件やキーワードを変えてください。</td></tr>`;
-  count.textContent=n+'題'+(nc?`・コラム${nc}`:'')+(SHOW_DONE?`（解いた問題：全${D.filter(r=>r[5]!=='コラム').length}題中${D.filter(r=>r[5]!=='コラム'&&done.has(dkey(r))).length}題）`:'');
+  count.textContent=n+'題'+(nc?`・コラム${nc}`:'')+'';
 }
 tb.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]');if(!btn)return;
@@ -500,6 +580,17 @@ tb.addEventListener('click',e=>{
     thought.add(i);open(i);
   }else if(act==='showch'){
     shownCh.add(i);const r=D[i];document.getElementById('ch-'+i).innerHTML=`<ol>${r[8].map((c,j)=>`<li data-l="${'アイウエ'[j]}">${esc(c)}</li>`).join('')}</ol>`;
+  }else if(act==='memo'){
+    memoOpen.add(i);document.getElementById('mm-'+i).outerHTML=memoHtml(i);document.getElementById('mt-'+i).focus();
+  }else if(act==='next'){
+    goQ(i);
+  }else if(act==='judge'){
+    const u=typeof unit==='number'?UN[unit]:null,before=u?ndone(u.q):0;
+    setState(i,stOf(i)===btn.dataset.st?'':btn.dataset.st);
+    if(u)renderHead();
+    const tr=document.getElementById('q-'+i);
+    if(dview!=='all'){render()}else if(tr){const st=stOf(i);tr.classList.toggle('solved',st==='ok');tr.classList.toggle('review',st==='rv');const th=tr.querySelector('td.theme');th.querySelectorAll('.st-lab').forEach(x=>x.remove());if(st)th.insertAdjacentHTML('beforeend',st==='ok'?'<span class="st-lab ok">✓ 解けた</span>':'<span class="st-lab rv">↻ あとで復習</span>');const jg=document.getElementById('jg-'+i);if(jg)jg.outerHTML=judgeHtml(i)}
+    if(u&&before<u.q.length&&ndone(u.q)===u.q.length)showComplete(unit);
   }else if(act==='done'){
     const r=D[i],k=dkey(r);done.has(k)?done.delete(k):done.add(k);saveDone();
     if(typeof unit==='number')renderHead();
@@ -511,10 +602,13 @@ tb.addEventListener('click',e=>{
     cell.innerHTML=ansCell(i);cell.querySelector('button').focus();
   }
 });
+function showComplete(k){const u=UN[k],nx=k+1<UN.length&&UN[k+1].s===u.s?k+1:-1;const ov=document.createElement('div');ov.className='cmp-ov';ov.innerHTML=`<div class="cmp-box" role="dialog" aria-label="コンプリート"><div class="st">★ ★ ★</div><div class="big">コンプリート！</div><p>${esc(u.s)}　${esc(u.m||u.b)}の<br>${u.q.length}問をすべて解きました。</p>${nx>=0?`<button class="jb nx" data-cg="${nx}">次の単元「${esc((UN[nx].m||UN[nx].b).replace(/^第\d+章\s*/,''))}」へ →</button>`:''}<button class="jb ok" data-cg="home">単元を選ぶ画面へ</button><button class="jb" style="border:0;background:none;color:var(--muted)" data-cg="close">閉じる</button></div>`;document.body.appendChild(ov);ov.addEventListener('click',e=>{const b=e.target.closest('[data-cg]');if(!b&&e.target!==ov)return;ov.remove();const g=b?b.dataset.cg:'close';if(g==='home')go(null);else if(g!=='close')go(+g)})}
+document.getElementById('tb').addEventListener('input',e=>{const t=e.target.closest('textarea[data-memo]');if(!t)return;const k=dkey(D[+t.dataset.memo]);if(t.value.trim())memo[k]=t.value;else delete memo[k];saveMemo()});
 function open(i){
   opened.add(i);const cell=document.getElementById('ac-'+i);
   cell.innerHTML=ansCell(i);
-  cell.parentElement.insertAdjacentHTML('afterend',reveal(i));
+  cell.closest('tr').insertAdjacentHTML('afterend',reveal(i));
+  const mm=document.getElementById('mm-'+i);if(mm&&memo[dkey(D[i])])mm.outerHTML=memoHtml(i);
   cell.querySelector('button').focus();
 }
 function seg(attr,set){document.querySelectorAll(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{set(b.getAttribute(attr));document.querySelectorAll(`[${attr}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));render()}))}
@@ -528,6 +622,7 @@ if(!SHOW_DONE)document.getElementById('t-seg').style.display='none';
 document.getElementById('c-tg').addEventListener('click',e=>{showCol=!showCol;e.currentTarget.setAttribute('aria-pressed',showCol);render()});
 document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim();render()});
 readHash();
+if(SHOW_DONE&&!done.size&&!rev.size){let l=null;try{l=localStorage.getItem(LK)}catch(e){}if(!l){const h=document.getElementById('howto');if(h)h.open=true}}
 render();
 </script>
 
