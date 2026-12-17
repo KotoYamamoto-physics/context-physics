@@ -36,6 +36,9 @@ s, k = re.subn(r'<div class="lead">.*?</div>',
     s, count=1, flags=re.S)
 if k != 1: sys.exit('lead が見つかりません')
 # 教師用：選択肢ははじめから表示、解答は確認なしで開く
+# オフライン用：教師用ページからも同じ sw.js を使い、教師用ページとPDF用ライブラリも保存させる
+rep("navigator.serviceWorker.register('sw.js').catch(()=>{});",
+    "navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage('cache-teacher')).catch(()=>{});")
 rep("let subj='all',dom='all',kw='',ord='subj',showCol=true,chAll=false,lv='0';",
     "let subj='all',dom='all',kw='',ord='subj',showCol=true,chAll=true,lv='0';")
 rep('<button class="unused-toggle" id="ch-tg" aria-pressed="false">', '<button class="unused-toggle" id="ch-tg" aria-pressed="true">')
@@ -347,7 +350,7 @@ function updSum(){
   fSum.textContent='条件：'+p.join('・');
 }
 '''
-rep('\nrender();\n</script>', '\n' + JS + '\nrender();\n</script>')
+rep('\nrender();\n// オフライン', '\n' + JS + '\nrender();\n// オフライン')
 out = root / 'teacher' / 'index.html'
 out.write_text(s, encoding='utf-8')
 print('wrote', out, len(s))
