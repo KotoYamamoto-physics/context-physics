@@ -624,6 +624,8 @@ document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim
 readHash();
 if(SHOW_DONE&&!done.size&&!rev.size){let l=null;try{l=localStorage.getItem(LK)}catch(e){}if(!l){const h=document.getElementById('howto');if(h)h.open=true}}
 render();
+// オフラインで使えるようにする（sw.js）
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 
 </body>

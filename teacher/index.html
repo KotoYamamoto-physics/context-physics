@@ -901,6 +901,8 @@ function updSum(){
 }
 
 render();
+// オフラインで使えるようにする（sw.js）
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage('cache-teacher')).catch(()=>{});
 </script>
 
 </body>
