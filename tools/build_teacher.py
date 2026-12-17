@@ -3,6 +3,7 @@
 問題データ（D, FIG, SG）は生徒用ページのものをそのまま使うので、
 生徒用ページを直したら、このスクリプトを実行し直すだけで教師用ページも新しくなる。
 使い方: python3 tools/build_teacher.py
+      python3 tools/build_teacher.py --check   （書き込まずに、教師用ページが最新か調べるだけ）
 """
 import re, pathlib, sys
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -352,5 +353,11 @@ function updSum(){
 '''
 rep('\nrender();\n// オフライン', '\n' + JS + '\nrender();\n// オフライン')
 out = root / 'teacher' / 'index.html'
-out.write_text(s, encoding='utf-8')
-print('wrote', out, len(s))
+if '--check' in sys.argv:
+    # 書き込まずに、教師用ページが最新かどうかだけ調べる（tools/check.py から使う）
+    if out.read_text(encoding='utf-8') != s:
+        sys.exit('教師用ページが古いままです。python3 tools/build_teacher.py を実行してください。')
+    print('教師用ページは最新です')
+else:
+    out.write_text(s, encoding='utf-8')
+    print('wrote', out, len(s))
