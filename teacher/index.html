@@ -17,20 +17,20 @@
 <style>
 /* Layout: 単一カラムの教材台帳。上部に科目・分野の切替、下に教科書の編・章で区切った横スクロール可能な問題表 */
 :root{
-  --bg:#f5f6f3; --surface:#ffffff; --fg:#1d2522; --muted:#5d6a65; --line:#d6dcd8;
-  --accent:#1f6b5c; --accent-soft:#e1efeb; --band:#eef3f0; --answer:#8a4b12; --answer-soft:#fbf0e4;
+  --bg:#eaeee9; --surface:#ffffff; --fg:#1d2522; --muted:#4b5752; --line:#c6cfca;
+  --accent:#1f6b5c; --accent-soft:#e1efeb; --band:#d9e8e1; --answer:#8a4b12; --answer-soft:#fbf0e4;
   --t-sel:#1f6b5c; --t-num:#2c5aa0; --t-txt:#7a3e8c; --t-fig:#9a5b00; --t-exp:#b0353a;
-  --water:#cfe3f2; --soft:#e4e9e6; --carrot:#ec8a3d; --p:#5a3fa0; --p-soft:#ece7f7; --col:#2b5c9e; --col-bg:#ebf2fb; --star:#c98a00;
+  --water:#cfe3f2; --soft:#d5ddd8; --carrot:#ec8a3d; --p:#5a3fa0; --p-soft:#ece7f7; --col:#2b5c9e; --col-bg:#ebf2fb; --star:#c98a00;
   --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141a18; --surface:#1b2320; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2e3a36;
+  --bg:#121816; --surface:#1d2622; --fg:#e4ebe8; --muted:#a9b6b0; --line:#384641;
   --accent:#6cc2ad; --accent-soft:#1d3530; --band:#17201d; --answer:#f0b27a; --answer-soft:#33261a;
   --t-sel:#6cc2ad; --t-num:#8ab4f0; --t-txt:#d39be3; --t-fig:#f0c060; --t-exp:#f08a8e; --water:#1f3d55; --soft:#2c3733; --carrot:#c96f2c; --p:#b9a4f0; --p-soft:#2a2340; --col:#8db8f2; --col-bg:#18222f; --star:#f2c14e; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141a18; --surface:#1b2320; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2e3a36;
+  --bg:#121816; --surface:#1d2622; --fg:#e4ebe8; --muted:#a9b6b0; --line:#384641;
   --accent:#6cc2ad; --accent-soft:#1d3530; --band:#17201d; --answer:#f0b27a; --answer-soft:#33261a;
   --t-sel:#6cc2ad; --t-num:#8ab4f0; --t-txt:#d39be3; --t-fig:#f0c060; --t-exp:#f08a8e; --water:#1f3d55; --soft:#2c3733; --carrot:#c96f2c; --p:#b9a4f0; --p-soft:#2a2340; --col:#8db8f2; --col-bg:#18222f; --star:#f2c14e; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.7}
@@ -95,8 +95,8 @@ tr.mid td{background:var(--band);font-weight:700;padding-block:6px;font-size:.92
 .ch li{position:relative}.ch li::before{content:attr(data-l);position:absolute;left:-1.5em;color:var(--accent);font-weight:700}
 .ch .none{color:var(--muted)}
 .ansc{width:11em}
-.open{font:inherit;font-weight:700;border:1.5px solid var(--answer);color:var(--answer);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.open[aria-expanded="true"]{background:var(--answer-soft)}
+.open{font:inherit;font-weight:700;border:1.5px solid var(--answer);color:var(--surface);background:var(--answer);border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.open[aria-expanded="true"]{background:var(--answer-soft);color:var(--answer)}
 .gate{display:grid;gap:8px;padding:10px;border:1.5px dashed var(--answer);border-radius:8px;background:var(--answer-soft);font-size:.9rem;line-height:1.6}
 .gate b{color:var(--answer)}
 .gate .row{display:flex;flex-wrap:wrap;gap:6px}
@@ -150,7 +150,7 @@ tr.reveal td{background:var(--answer-soft);border-bottom:2px solid var(--answer)
 .colbox h3{margin:0;font-family:var(--f-display);font-size:1.05rem;color:var(--col)}
 .colbox p{margin:0;max-width:75ch}
 .colbox .think{color:var(--col);font-weight:700}
-.chbtn{font:inherit;font-size:.85rem;font-weight:700;border:1.5px dashed var(--accent);color:var(--accent);background:var(--surface);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.chbtn{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid var(--accent);color:var(--surface);background:var(--accent);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap}
 .chnote{display:block;margin-top:6px;font-size:.78rem;color:var(--muted);line-height:1.5}
 .stars{display:block;margin-top:6px;color:var(--star);font-size:.95rem;letter-spacing:.05em;white-space:nowrap}
 .stars .off{color:var(--line)}
@@ -162,7 +162,7 @@ body:not(.v-home) .home-v,body.v-home .controls,body.v-home .tablebox,body.v-hom
 .hv-top,.unit-b .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .hv-top{font-weight:700}
 .hv-n,.unit-b .ct{color:var(--accent);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pbar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.pbar{height:8px;background:color-mix(in srgb,var(--muted) 24%,transparent);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
 .hv-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .hv-tabs button{font:inherit;flex:1 1 8em;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500}
