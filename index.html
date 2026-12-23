@@ -226,6 +226,29 @@ tr.card.flash td{animation:fl 1.6s}@keyframes fl{0%{box-shadow:inset 0 0 0 3px v
 .cmp-box .st{font-size:1.8rem;color:var(--star,#c98a00)}.cmp-box .big{font-size:1.9rem;font-weight:900;color:var(--accent)}
 .cmp-box p{margin:0;font-size:.92rem;line-height:1.7}
 .hv-note{font-size:.75rem;color:var(--muted);margin:2px 2px 0;line-height:1.6}
+/* 問題の一覧と1問の画面（生徒用） */
+body.v-list thead,body.v-q thead{display:none}
+body.v-q .fbar,body.v-q .wrap>.controls{display:none!important}
+tr.li-row>td,tr.li-sec>td{padding:0!important;border:0!important;background:none!important}
+tr.li-row{display:block;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 7px}
+tr.li-sec{display:block;background:none!important;border:0!important}
+tr.li-sec>td{display:block;font-size:.82rem;font-weight:700;color:var(--muted);padding:10px 4px 6px!important}
+.li{display:grid;grid-template-columns:58px minmax(0,1fr) max-content;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.li:hover{border-color:var(--accent)}
+.li.ok{background:color-mix(in srgb,var(--accent-soft) 60%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.li.rv{background:color-mix(in srgb,var(--warn,#d98a1c) 8%,var(--surface));border-color:color-mix(in srgb,var(--warn,#d98a1c) 45%,var(--line))}
+.li .thumb{width:58px;height:46px;border:1px solid var(--line);border-radius:7px;background:var(--surface);display:grid;place-items:center;overflow:hidden;font:700 .72rem var(--f-mono);color:var(--muted)}
+.li .thumb svg{width:54px;height:42px;fill:none;stroke:currentColor;color:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.li .thumb svg text{display:none}.li .thumb svg .h,.li .thumb svg .af{fill:currentColor;stroke:none}.li .thumb svg .h.a,.li .thumb svg .af{fill:var(--accent)}.li .thumb svg .a{stroke:var(--accent)}.li .thumb svg .s{fill:var(--soft)}.li .thumb svg .w{fill:var(--water);stroke:none}
+.li .tt{display:grid;gap:2px;min-width:0}
+.li .tn{font-weight:700;font-size:.95rem;line-height:1.35}.li .tn small{font:500 .74rem var(--f-mono);color:var(--muted);margin-right:6px}
+.li .tq{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tm{display:flex;gap:6px;align-items:center;font-size:.72rem}.li .tm .chip{font-size:.7rem}
+.li .sg{font-size:.74rem;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.li .sg.ok{background:var(--accent);color:var(--surface)}.li .sg.rv{background:var(--warn,#d98a1c);color:#fff}.li .sg.ar{color:var(--muted);font-size:1.1rem}
+.li.col .thumb{font-family:var(--f-body);color:var(--col,#2b5c9e);background:var(--col-bg,#ebf2fb)}
+.q-back{display:grid;gap:6px;max-width:460px;margin-top:4px}
+.q-back button{font:inherit;font-weight:700;font-size:.88rem;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}
 </style>
 </head>
 <body>
@@ -462,9 +485,10 @@ function memoHtml(i){const k=dkey(D[i]),v=memo[k]||'';
 const memoOpen=new Set();
 function judgeHtml(i){if(!SHOW_DONE)return '';const st=stOf(i),nx=nextTodo(i);
   return `<div class="judge" id="jg-${i}"><p>解説を読んだら、どちらかを押そう</p><div class="two"><button class="jb ok" data-act="judge" data-st="ok" data-i="${i}" aria-pressed="${st==='ok'}">✓ 解けた！</button><button class="jb rv" data-act="judge" data-st="rv" data-i="${i}" aria-pressed="${st==='rv'}">↻ もう一度やる</button></div>${nx>=0?`<button class="jb nx" data-act="next" data-i="${nx}">次のまだ解けていない問題へ →　No.${D[nx][13]}</button>`:`<p>${st==='ok'?`この${typeof unit==='number'?'単元':'一覧'}の問題は、すべて解けました！`:`この${typeof unit==='number'?'単元':'一覧'}で、まだ解けていない問題はこれだけです。`}</p>`}</div>`}
+function backHtml(){return qopen!==null?`<div class="q-back"><button data-act="tolist" data-i="0">← 問題の一覧に戻る</button></div>`:''}
 function reveal(i){
   const r=D[i];
-  return `<tr class="reveal" id="rv-${i}"><td colspan="${NC}"><div class="rv"><div><h4>模範解答</h4><p class="a">${esc(r[9])}</p></div><div><h4>解説</h4><p>${esc(r[10])}</p>${FIG[r[6]+'#解答']?`<figure class="fig" style="max-width:340px">${FIG[r[6]+'#解答']}</figure>`:''}</div></div>${judgeHtml(i)}</td></tr>`;
+  return `<tr class="reveal" id="rv-${i}"><td colspan="${NC}"><div class="rv"><div><h4>模範解答</h4><p class="a">${esc(r[9])}</p></div><div><h4>解説</h4><p>${esc(r[10])}</p>${FIG[r[6]+'#解答']?`<figure class="fig" style="max-width:340px">${FIG[r[6]+'#解答']}</figure>`:''}</div></div>${judgeHtml(i)}${backHtml()}</td></tr>`;
 }
 function order(){
   const ix=D.map((r,i)=>i);
@@ -482,8 +506,13 @@ function nextTodo(i){const list=typeof unit==='number'?UN[unit].q:order().filter
 function todayQ(){const c=D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム'&&!done.has(dkey(D[i])));if(!c.length)return -1;const d=new Date(),t=d.getFullYear()*400+d.getMonth()*32+d.getDate();let h=t;for(let k=0;k<3;k++)h=(h*1103515245+12345)%2147483648;return c[h%c.length]}
 const unitOf=i=>UN.findIndex(u=>u.ix.includes(i));
 let jump=null;
-function goQ(i){const u=unitOf(i);jump=i;if(u===unit){render();doJump()}else go(u)}
-function doJump(){if(jump===null)return;const i=jump;jump=null;let tr=document.getElementById('q-'+i);if(!tr&&(dview!=='all'||lv!=='0'||kw)){dview='all';lv='0';kw='';document.getElementById('q').value='';document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));render0();tr=document.getElementById('q-'+i)}if(!tr)return;setTimeout(()=>{const y=tr.getBoundingClientRect().top+window.scrollY-12;window.scrollTo(0,y);tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash')},30)}
+const LISTV=SHOW_DONE;let qopen=null,lastQ=null;
+const firstS=t=>{const m=String(t).match(/^[^。？]*[。？]/);return (m?m[0]:t).replace(/\n/g,'')};
+function passF(i){const r=D[i],isCol=r[5]==='コラム';if(isCol&&!showCol)return false;if(lv!=='0'&&(isCol||r[14]!==+lv))return false;if(dview!=='all'&&(isCol||(dview==='todo'&&done.has(dkey(r)))||(dview==='done'&&!done.has(dkey(r)))||(dview==='rev'&&!rev.has(dkey(r)))))return false;if(kw&&![r[1],r[2],r[3],r[6],r[7],r[8].join(' '),isCol?r[9]:''].join(' ').includes(kw))return false;return true}
+function visList(){if(typeof unit!=='number')return [];const l=UN[unit].ix.filter(passF);if(qopen!==null&&!l.includes(qopen)){l.push(qopen);l.sort((a,b)=>a-b)}return l}
+function openQ(i){location.hash='#q'+(D[i][13]||('c'+i))}
+function goQ(i){if(LISTV)return openQ(i);const u=unitOf(i);jump=i;if(u===unit){render();doJump()}else go(u)}
+function doJump(){if(jump===null)return;const i=jump;jump=null;if(LISTV&&qopen===null){const li=document.getElementById('li-'+i);if(li)setTimeout(()=>{window.scrollTo(0,li.getBoundingClientRect().top+window.scrollY-80)},30);return}let tr=document.getElementById('q-'+i);if(!tr&&(dview!=='all'||lv!=='0'||kw)){dview='all';lv='0';kw='';document.getElementById('q').value='';document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));render0();tr=document.getElementById('q-'+i)}if(!tr)return;setTimeout(()=>{const y=tr.getBoundingClientRect().top+window.scrollY-12;window.scrollTo(0,y);tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash')},30)}
 function renderHome(){
   const all=D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム');
   let h='';
@@ -514,17 +543,22 @@ function renderHead(){
   const el=document.getElementById('uhead');
   if(unit==='all'){el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span class="uh-path">すべての問題を表示しています</span></div>`;return}
   const u=UN[unit],n=u.q.length,d=ndone(u.q);
+  if(qopen!==null){const l=visList(),p=l.indexOf(qopen),pv=p>0?l[p-1]:-1,nx=p<l.length-1?l[p+1]:-1,k=u.q.indexOf(qopen);
+    el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="list">← 一覧に戻る</button><span><button class="uh-btn" data-gq="${pv}"${pv>=0?'':' disabled'}>← 前の問題</button> <button class="uh-btn" data-gq="${nx}"${nx>=0?'':' disabled'}>次 →</button></span></div><div class="uh-info"><span>${esc(u.m||u.b)}</span><span>${k>=0?`<b style="color:var(--fg)">${k+1}</b> / ${n} 問目`:'コラム'}</span></div>`;return}
   el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span><button class="uh-btn" data-go="${unit-1}"${unit>0?'':' disabled'}>← 前の単元</button> <button class="uh-btn" data-go="${unit+1}"${unit<UN.length-1?'':' disabled'}>次の単元 →</button></span></div><div class="uh-path">${esc(u.s)}${u.m?'　'+esc(u.b):''}</div><div class="uh-name">${esc(u.m||u.b)}</div>${SHOW_DONE?bar(d,n,nrev(u.q))+`<div class="uh-info"><span>解けた ${d}${nrev(u.q)?'・復習 '+nrev(u.q):''} / ${n}</span><span>No.${u.lo}〜${u.hi}</span></div>`:`<div class="uh-info"><span>${n}題</span><span>No.${u.lo}〜${u.hi}</span></div>`}`;
 }
 function setView(){
-  const b=document.body.classList;b.toggle('v-home',unit===null);b.toggle('v-unit',typeof unit==='number');b.toggle('v-all',unit==='all');
+  const b=document.body.classList;b.toggle('v-home',unit===null);b.toggle('v-unit',typeof unit==='number');b.toggle('v-all',unit==='all');b.toggle('v-list',LISTV&&typeof unit==='number'&&qopen===null);b.toggle('v-q',qopen!==null);
 }
-function readHash(){const h=location.hash;const m=h.match(/^#u(\d+)$/);unit=m&&UN[+m[1]]?+m[1]:h==='#all'?'all':null;if(typeof unit==='number')hsub=UN[unit].s}
+function readHash(){const h=location.hash;qopen=null;
+  const mq=LISTV&&h.match(/^#q(c?)(\d+)$/);
+  if(mq){const i=mq[1]?+mq[2]:D.findIndex(r=>r[5]!=='コラム'&&r[13]===+mq[2]);if(D[i]&&unitOf(i)>=0){qopen=i;unit=unitOf(i);hsub=UN[unit].s;return}}
+  const m=h.match(/^#u(\d+)$/);unit=m&&UN[+m[1]]?+m[1]:h==='#all'?'all':null;if(typeof unit==='number')hsub=UN[unit].s}
 function go(u){const h=u===null?'':u==='all'?'#all':'#u'+u;if(location.hash===h||(!h&&!location.hash)){readHash();render();return}if(h)location.hash=h;else history.pushState(null,'',location.pathname+location.search),readHash(),render(),window.scrollTo(0,0)}
-window.addEventListener('hashchange',()=>{const j=jump;readHash();window.scrollTo(0,0);jump=j;render()});
+window.addEventListener('hashchange',()=>{let j=jump;const pq=lastQ;readHash();window.scrollTo(0,0);if(qopen===null&&pq!==null&&typeof unit==='number'&&UN[unit].ix.includes(pq))j=pq;lastQ=qopen;jump=j;render()});
 window.addEventListener('popstate',()=>{if(location.hash)return;readHash();render()});
 document.getElementById('home').addEventListener('click',e=>{const t=e.target.closest('[data-hs],[data-u],[data-cont],[data-q]');if(!t)return;if(t.dataset.q!==undefined)return goQ(+t.dataset.q);if(t.dataset.cont!==undefined){const u=+t.dataset.cont;const f=UN[u].q.find(i=>!done.has(dkey(D[i])));if(f!==undefined)return goQ(f);return go(u)}if(t.dataset.u!==undefined)return go(+t.dataset.u);if(t.dataset.hs==='all')return go('all');hsub=t.dataset.hs;renderHome()});
-document.getElementById('uhead').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t||t.disabled)return;const g=t.dataset.go;go(g==='home'?null:+g)});
+document.getElementById('uhead').addEventListener('click',e=>{const q=e.target.closest('[data-gq]');if(q){if(!q.disabled)openQ(+q.dataset.gq);return}const t=e.target.closest('[data-go]');if(!t||t.disabled)return;const g=t.dataset.go;if(g==='list'){location.hash='#u'+unit;return}go(g==='home'?null:+g)});
 document.querySelectorAll('[data-o],[data-s],[data-d]').forEach(b=>b.closest('.seg').classList.add('hide-u'));
 document.querySelectorAll('.ctl-label').forEach(x=>x.classList.add('hide-u'));
 function render(){
@@ -546,18 +580,25 @@ function render0(){
     const g=SG[r[12]];
     const uv=typeof unit==='number';
     if(uv&&!UN[unit].ix.includes(i))return;
+    if(qopen!==null&&i!==qopen)return;
+    const one=qopen===i;
     const fld=ord==='field'&&!uv;
     const b=fld?g[0]:b0, m=fld?g[1]:m0, el=fld?g[2]:el0, fd=fld?(g[3]||fd0):fd0;
     if(!uv&&subj!=='all'&&s!==subj)return;
     if(!uv&&dom!=='all'&&fd!==dom)return;
     const isCol=f==='コラム';
-    if(isCol&&!showCol)return;
-    if(lv!=='0'&&(isCol||r[14]!==+lv))return;
-    if(dview!=='all'&&(isCol||(dview==='todo'&&done.has(dkey(r)))||(dview==='done'&&!done.has(dkey(r)))||(dview==='rev'&&!rev.has(dkey(r)))))return;
-    if(kw&&![b0,m0,el0,g[0],g[1],g[2],th,q,ch.join(' '),isCol?a:''].join(' ').includes(kw))return;
+    if(!one&&isCol&&!showCol)return;
+    if(!one&&lv!=='0'&&(isCol||r[14]!==+lv))return;
+    if(!one&&dview!=='all'&&(isCol||(dview==='todo'&&done.has(dkey(r)))||(dview==='done'&&!done.has(dkey(r)))||(dview==='rev'&&!rev.has(dkey(r)))))return;
+    if(!one&&kw&&![b0,m0,el0,g[0],g[1],g[2],th,q,ch.join(' '),isCol?a:''].join(' ').includes(kw))return;
     const bk=fld?b:s+b;
     if(uv){}else if(bk!==lastB){html+=`<tr class="big"><td colspan="${NC}">${fld?'':esc(s)+'　'}${esc(b)}</td></tr>`;lastB=bk;lastM=''}
     if(!uv&&m&&m!==lastM){html+=`<tr class="mid"><td colspan="${NC}">${esc(m)}</td></tr>`;lastM=m}
+    if(LISTV&&uv&&qopen===null){
+      if(el0!==lastM){html+=`<tr class="li-sec"><td colspan="${NC}">${esc(el0)}</td></tr>`;lastM=el0}
+      if(isCol){nc++;html+=`<tr class="li-row"><td colspan="${NC}"><button class="li col" data-act="openq" data-i="${i}"><span class="thumb">コラム</span><span class="tt"><span class="tn">${esc(th)}</span><span class="tq">${esc(firstS(q))}</span></span><span class="sg ar">›</span></button></td></tr>`;return}
+      n++;const st=stOf(i);
+      html+=`<tr class="li-row" id="li-${i}"><td colspan="${NC}"><button class="li ${st}" data-act="openq" data-i="${i}"><span class="thumb">${FIG[th]||'No.'+r[13]}</span><span class="tt"><span class="tn"><small>${r[13]}</small>${esc(th)}</span><span class="tq">${esc(firstS(q))}</span><span class="tm"><span class="chip f-${f}">${FL[f]}</span><span class="stars">${'★'.repeat(r[14])}<span class="off">${'★'.repeat(3-r[14])}</span></span></span></span>${st==='ok'?'<span class="sg ok">✓ 解けた</span>':st==='rv'?'<span class="sg rv">↻ 復習</span>':'<span class="sg ar">›</span>'}</button></td></tr>`;return}
     if(isCol){nc++;html+=`<tr class="colrow"><td colspan="${NC}"><div class="colbox"><span class="tag">コラム</span><h3>${esc(th)}</h3><p>${esc(q)}</p>${a?`<p class="think">考えてみよう：${esc(a)}</p>`:''}<p class="sm" style="width:auto">${esc(el)}／${s==='物理基礎'?'物理基礎':'物理'}</p></div></td></tr>`;return}
     n++;
     const chHtml=ch.length&&!(chAll||shownCh.has(i))?`<button class="chbtn" data-act="showch" data-i="${i}">選択肢を見る</button><span class="chnote">まず自分の言葉で予想と理由を考えてから</span>`:ch.length?`<ol>${ch.map((c,j)=>`<li data-l="${'アイウエ'[j]}">${esc(c)}</li>`).join('')}</ol>`:'<span class="none">なし（自由に答える）</span>';
@@ -572,6 +613,8 @@ function render0(){
 tb.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]');if(!btn)return;
   const i=+btn.dataset.i,act=btn.dataset.act,cell=document.getElementById('ac-'+i);
+  if(act==='openq'){openQ(i);return}
+  if(act==='tolist'){location.hash='#u'+unit;return}
   if(act==='ask'){
     if(thought.has(i)){open(i);return}
     cell.innerHTML=gate(i);cell.querySelector('.yes').focus();
@@ -590,7 +633,7 @@ tb.addEventListener('click',e=>{
     setState(i,stOf(i)===btn.dataset.st?'':btn.dataset.st);
     if(u)renderHead();
     const tr=document.getElementById('q-'+i);
-    if(dview!=='all'){render()}else if(tr){const st=stOf(i);tr.classList.toggle('solved',st==='ok');tr.classList.toggle('review',st==='rv');const th=tr.querySelector('td.theme');th.querySelectorAll('.st-lab').forEach(x=>x.remove());if(st)th.insertAdjacentHTML('beforeend',st==='ok'?'<span class="st-lab ok">✓ 解けた</span>':'<span class="st-lab rv">↻ あとで復習</span>');const jg=document.getElementById('jg-'+i);if(jg)jg.outerHTML=judgeHtml(i)}
+    if(dview!=='all'&&qopen===null){render()}else if(tr){const st=stOf(i);tr.classList.toggle('solved',st==='ok');tr.classList.toggle('review',st==='rv');const th=tr.querySelector('td.theme');th.querySelectorAll('.st-lab').forEach(x=>x.remove());if(st)th.insertAdjacentHTML('beforeend',st==='ok'?'<span class="st-lab ok">✓ 解けた</span>':'<span class="st-lab rv">↻ あとで復習</span>');const jg=document.getElementById('jg-'+i);if(jg)jg.outerHTML=judgeHtml(i)}
     if(u&&before<u.q.length&&ndone(u.q)===u.q.length)showComplete(unit);
   }else if(act==='done'){
     const r=D[i],k=dkey(r);done.has(k)?done.delete(k):done.add(k);saveDone();
@@ -622,7 +665,7 @@ document.getElementById('ch-tg').addEventListener('click',e=>{chAll=!chAll;e.cur
 if(!SHOW_DONE)document.getElementById('t-seg').style.display='none';
 document.getElementById('c-tg').addEventListener('click',e=>{showCol=!showCol;e.currentTarget.setAttribute('aria-pressed',showCol);render()});
 document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim();render()});
-readHash();
+readHash();lastQ=qopen;
 if(SHOW_DONE&&!done.size&&!rev.size){let l=null;try{l=localStorage.getItem(LK)}catch(e){}if(!l){const h=document.getElementById('howto');if(h)h.open=true}}
 render();
 // オフラインで使えるようにする（sw.js）
