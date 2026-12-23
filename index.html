@@ -280,8 +280,8 @@ tr.li-sec>td{display:block;font-size:.82rem;font-weight:700;color:var(--muted);p
   <div class="controls">
     <span class="ctl-label">並び順</span>
     <div class="seg" role="group" aria-label="並び順">
-      <button id="o-sub" data-o="subj" aria-pressed="true">物理基礎 → 物理</button>
-      <button id="o-fld" data-o="field" aria-pressed="false">分野ごと（総合物理）</button>
+      <button id="o-fld" data-o="field" aria-pressed="true">分野ごと（力学→熱力学→波動→電磁気学→原子）</button>
+      <button id="o-sub" data-o="subj" aria-pressed="false">物理基礎 → 物理</button>
     </div>
   </div>
   <div class="controls">
@@ -293,8 +293,8 @@ tr.li-sec>td{display:block;font-size:.82rem;font-weight:700;color:var(--muted);p
     <div class="seg" role="group" aria-label="分野">
       <button id="d-all" data-d="all" aria-pressed="true">すべての分野</button>
       <button id="d-mech" data-d="力学" aria-pressed="false">力学</button>
-      <button id="d-wave" data-d="波動" aria-pressed="false">波動</button>
       <button id="d-heat" data-d="熱力学" aria-pressed="false">熱力学</button>
+      <button id="d-wave" data-d="波動" aria-pressed="false">波動</button>
       <button id="d-em" data-d="電磁気学" aria-pressed="false">電磁気学</button>
       <button id="d-atom" data-d="原子" aria-pressed="false">原子</button>
     </div>
@@ -458,7 +458,7 @@ const SG=[["物理量の扱い方","","物理量の扱い方","力学"],["第1�
 const FL={"選択":"選択式","数値":"数値","記述":"記述","作図":"作図","実験":"実験"};
 const NC=7;
 const tb=document.getElementById('tb'),count=document.getElementById('count');
-let subj='all',dom='all',kw='',ord='subj',showCol=true,chAll=false,lv='0';
+let subj='all',dom='all',kw='',ord='field',showCol=true,chAll=false,lv='0';
 const shownCh=new Set();
 const SHOW_DONE=true,DK='cbp-solved';let dview='all';
 const done=new Set((()=>{try{return JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){return []}})());
@@ -490,9 +490,10 @@ function reveal(i){
   const r=D[i];
   return `<tr class="reveal" id="rv-${i}"><td colspan="${NC}"><div class="rv"><div><h4>模範解答</h4><p class="a">${esc(r[9])}</p></div><div><h4>解説</h4><p>${esc(r[10])}</p>${FIG[r[6]+'#解答']?`<figure class="fig" style="max-width:340px">${FIG[r[6]+'#解答']}</figure>`:''}</div></div>${judgeHtml(i)}${backHtml()}</td></tr>`;
 }
+const FO=['力学','熱力学','波動','電磁気学','原子'];
 function order(){
   const ix=D.map((r,i)=>i);
-  if(ord==='field')ix.sort((a,b)=>(D[a][12]-D[b][12])||((D[a][0]==='物理')-(D[b][0]==='物理'))||(a-b));
+  if(ord==='field')ix.sort((a,b)=>(FO.indexOf(D[a][11])-FO.indexOf(D[b][11]))||((D[a][0]==='物理')-(D[b][0]==='物理'))||(a-b));
   return ix;
 }
 const UN=[];D.forEach((r,i)=>{if(r[0]==='物理基礎'||r[0]==='物理'){let u=UN.find(u=>u.s===r[0]&&u.b===r[1]&&u.m===r[2]);if(!u){u={s:r[0],b:r[1],m:r[2],ix:[]};UN.push(u)}u.ix.push(i)}});
@@ -513,6 +514,19 @@ function visList(){if(typeof unit!=='number')return [];const l=UN[unit].ix.filte
 function openQ(i){location.hash='#q'+(D[i][13]||('c'+i))}
 function goQ(i){if(LISTV)return openQ(i);const u=unitOf(i);jump=i;if(u===unit){render();doJump()}else go(u)}
 function doJump(){if(jump===null)return;const i=jump;jump=null;if(LISTV&&qopen===null){const li=document.getElementById('li-'+i);if(li)setTimeout(()=>{window.scrollTo(0,li.getBoundingClientRect().top+window.scrollY-80)},30);return}let tr=document.getElementById('q-'+i);if(!tr&&(dview!=='all'||lv!=='0'||kw)){dview='all';lv='0';kw='';document.getElementById('q').value='';document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));render0();tr=document.getElementById('q-'+i)}if(!tr)return;setTimeout(()=>{const y=tr.getBoundingClientRect().top+window.scrollY-12;window.scrollTo(0,y);tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash')},30)}
+const ufd=u=>{const f=[...new Set(u.q.map(i=>D[i][11]))];return f.length===1?f[0]:''};
+function fieldUnits(){const g=FO.map(f=>[f,[]]).concat([['',[]]]);UN.forEach((u,k)=>{const f=ufd(u);g.find(x=>x[0]===f)[1].push(k)});return g.filter(x=>x[1].length)}
+function unitSeq(){return hsub==='field'?fieldUnits().flatMap(x=>x[1]):UN.map((u,k)=>k)}
+function ucard(u,k,nc){const n=u.q.length,d=ndone(u.q),rv=nrev(u.q),pc=n?Math.round(d/n*100):0,full=SHOW_DONE&&n&&d===n;
+  return `<button class="unit-b${full?' full':''}" data-u="${k}"><span class="top"><span class="nm">${esc(nc?(u.m||u.b).replace(/^第\d+章　/,''):(u.m||u.b))}${full?'<span class="cmp">コンプリート</span>':''}</span><span class="ct">${SHOW_DONE?d+' / ':''}${n}${SHOW_DONE?'':' 題'}</span></span>${SHOW_DONE?bar(d,n,rv):''}<span class="sub">No.${u.lo}〜${u.hi}${SHOW_DONE&&pc?'　'+pc+'%':''}${SHOW_DONE&&rv?'　あとで復習 '+rv+'問':''}</span></button>`}
+function homeField(h,all){
+  if(SHOW_DONE){const d=ndone(all),r=nrev(all);h+=`<div class="hv-legend"><span><i></i>解けた</span><span><i class="rv"></i>あとで復習</span><b>全体 ${d} / ${all.length} 問</b></div>`}
+  fieldUnits().forEach(([f,ks])=>{const q=ks.flatMap(k=>UN[k].q);
+    h+=`<div class="hv-subj">${f||'いくつかの分野にまたがる単元'}<span>${SHOW_DONE?ndone(q)+' / ':''}${q.length} 問</span></div>`;
+    let cur=null,grid='';const flush=()=>{if(grid)h+=`<div class="hv-grid">${grid}</div>`;grid=''};
+    ks.forEach(k=>{const u=UN[k];if(u.s!==cur){flush();h+=`<div class="hv-hen">${u.s}</div>`;cur=u.s}grid+=ucard(u,k,1)});flush()});
+  h+=`<p class="hv-note">※「解けた」「あとで復習」の記録と予想メモは、この端末のこのブラウザ（アプリ）に保存されます。機種を変えたり、Safari とホーム画面のアイコンを使い分けたりすると、別々の記録になります。</p>`;
+  document.getElementById('home').innerHTML=h}
 function renderHome(){
   const all=D.map((r,i)=>i).filter(i=>D[i][5]!=='コラム');
   let h='';
@@ -523,7 +537,8 @@ function renderHome(){
     const tq=todayQ();
     if(tq>=0)h+=`<button class="hv-today" data-q="${tq}"><span class="t">今日の1問（まだ解けていない問題から）</span><span class="n">No.${D[tq][13]}　${esc(D[tq][6])}</span><span class="s">この問題を解く →</span></button>`;
   }else h+=`<p class="note" style="max-width:none">単元を選ぶと、その単元の問題に移ります。</p>`;
-  h+=`<div class="hv-tabs">${['物理基礎','物理'].map(s=>`<button data-hs="${s}" aria-pressed="${hsub===s}">${s}</button>`).join('')}<button data-hs="all" aria-pressed="false">すべての問題（一覧）</button></div>`;
+  h+=`<div class="hv-tabs">${['物理基礎','物理'].map(s=>`<button data-hs="${s}" aria-pressed="${hsub===s}">${s}</button>`).join('')}${LISTV?`<button data-hs="field" aria-pressed="${hsub==='field'}">すべて（分野ごと）</button>`:'<button data-hs="all" aria-pressed="false">すべての問題（一覧）</button>'}</div>`;
+  if(hsub==='field')return homeField(h,all);
   const us=UN.map((u,k)=>[u,k]).filter(([u])=>u.s===hsub);
   const tq=us.reduce((a,[u])=>a+u.q.length,0),td=us.reduce((a,[u])=>a+ndone(u.q),0);
   if(SHOW_DONE){const d=ndone(all),r=nrev(all);h+=`<div class="hv-legend"><span><i></i>解けた</span><span><i class="rv"></i>あとで復習</span><b>全体 ${d} / ${all.length} 問</b></div>`}
@@ -545,15 +560,15 @@ function renderHead(){
   const u=UN[unit],n=u.q.length,d=ndone(u.q);
   if(qopen!==null){const l=visList(),p=l.indexOf(qopen),pv=p>0?l[p-1]:-1,nx=p<l.length-1?l[p+1]:-1,k=u.q.indexOf(qopen);
     el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="list">← 一覧に戻る</button><span><button class="uh-btn" data-gq="${pv}"${pv>=0?'':' disabled'}>← 前の問題</button> <button class="uh-btn" data-gq="${nx}"${nx>=0?'':' disabled'}>次 →</button></span></div><div class="uh-info"><span>${esc(u.m||u.b)}</span><span>${k>=0?`<b style="color:var(--fg)">${k+1}</b> / ${n} 問目`:'コラム'}</span></div>`;return}
-  el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span><button class="uh-btn" data-go="${unit-1}"${unit>0?'':' disabled'}>← 前の単元</button> <button class="uh-btn" data-go="${unit+1}"${unit<UN.length-1?'':' disabled'}>次の単元 →</button></span></div><div class="uh-path">${esc(u.s)}${u.m?'　'+esc(u.b):''}</div><div class="uh-name">${esc(u.m||u.b)}</div>${SHOW_DONE?bar(d,n,nrev(u.q))+`<div class="uh-info"><span>解けた ${d}${nrev(u.q)?'・復習 '+nrev(u.q):''} / ${n}</span><span>No.${u.lo}〜${u.hi}</span></div>`:`<div class="uh-info"><span>${n}題</span><span>No.${u.lo}〜${u.hi}</span></div>`}`;
+  el.innerHTML=`<div class="uh-nav"><button class="uh-btn" data-go="home">← 単元を選ぶ</button><span>${(()=>{const sq=unitSeq(),p=sq.indexOf(unit),pv=p>0?sq[p-1]:-1,nx=p>=0&&p<sq.length-1?sq[p+1]:-1;return `<button class="uh-btn" data-go="${pv}"${pv>=0?'':' disabled'}>← 前の単元</button> <button class="uh-btn" data-go="${nx}"${nx>=0?'':' disabled'}>次の単元 →</button>`})()}</span></div><div class="uh-path">${esc(u.s)}${u.m?'　'+esc(u.b):''}</div><div class="uh-name">${esc(u.m||u.b)}</div>${SHOW_DONE?bar(d,n,nrev(u.q))+`<div class="uh-info"><span>解けた ${d}${nrev(u.q)?'・復習 '+nrev(u.q):''} / ${n}</span><span>No.${u.lo}〜${u.hi}</span></div>`:`<div class="uh-info"><span>${n}題</span><span>No.${u.lo}〜${u.hi}</span></div>`}`;
 }
 function setView(){
   const b=document.body.classList;b.toggle('v-home',unit===null);b.toggle('v-unit',typeof unit==='number');b.toggle('v-all',unit==='all');b.toggle('v-list',LISTV&&typeof unit==='number'&&qopen===null);b.toggle('v-q',qopen!==null);
 }
 function readHash(){const h=location.hash;qopen=null;
   const mq=LISTV&&h.match(/^#q(c?)(\d+)$/);
-  if(mq){const i=mq[1]?+mq[2]:D.findIndex(r=>r[5]!=='コラム'&&r[13]===+mq[2]);if(D[i]&&unitOf(i)>=0){qopen=i;unit=unitOf(i);hsub=UN[unit].s;return}}
-  const m=h.match(/^#u(\d+)$/);unit=m&&UN[+m[1]]?+m[1]:h==='#all'?'all':null;if(typeof unit==='number')hsub=UN[unit].s}
+  if(mq){const i=mq[1]?+mq[2]:D.findIndex(r=>r[5]!=='コラム'&&r[13]===+mq[2]);if(D[i]&&unitOf(i)>=0){qopen=i;unit=unitOf(i);if(hsub!=='field')hsub=UN[unit].s;return}}
+  const m=h.match(/^#u(\d+)$/);unit=m&&UN[+m[1]]?+m[1]:h==='#all'?'all':null;if(typeof unit==='number'&&hsub!=='field')hsub=UN[unit].s}
 function go(u){const h=u===null?'':u==='all'?'#all':'#u'+u;if(location.hash===h||(!h&&!location.hash)){readHash();render();return}if(h)location.hash=h;else history.pushState(null,'',location.pathname+location.search),readHash(),render(),window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{let j=jump;const pq=lastQ;readHash();window.scrollTo(0,0);if(qopen===null&&pq!==null&&typeof unit==='number'&&UN[unit].ix.includes(pq))j=pq;lastQ=qopen;jump=j;render()});
 window.addEventListener('popstate',()=>{if(location.hash)return;readHash();render()});
@@ -583,7 +598,7 @@ function render0(){
     if(qopen!==null&&i!==qopen)return;
     const one=qopen===i;
     const fld=ord==='field'&&!uv;
-    const b=fld?g[0]:b0, m=fld?g[1]:m0, el=fld?g[2]:el0, fd=fld?(g[3]||fd0):fd0;
+    const b=fld?fd0:b0, m=fld?s+'｜'+(m0||b0).replace(/^第\d+章　/,''):m0, el=el0, fd=fd0;
     if(!uv&&subj!=='all'&&s!==subj)return;
     if(!uv&&dom!=='all'&&fd!==dom)return;
     const isCol=f==='コラム';

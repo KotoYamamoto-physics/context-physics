@@ -40,8 +40,8 @@ if k != 1: sys.exit('lead が見つかりません')
 # オフライン用：教師用ページからも同じ sw.js を使い、教師用ページとPDF用ライブラリも保存させる
 rep("navigator.serviceWorker.register('sw.js').catch(()=>{});",
     "navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage('cache-teacher')).catch(()=>{});")
-rep("let subj='all',dom='all',kw='',ord='subj',showCol=true,chAll=false,lv='0';",
-    "let subj='all',dom='all',kw='',ord='subj',showCol=true,chAll=true,lv='0';")
+rep("let subj='all',dom='all',kw='',ord='field',showCol=true,chAll=false,lv='0';",
+    "let subj='all',dom='all',kw='',ord='field',showCol=true,chAll=true,lv='0';")
 rep('<button class="unused-toggle" id="ch-tg" aria-pressed="false">', '<button class="unused-toggle" id="ch-tg" aria-pressed="true">')
 rep('if(thought.has(i)){open(i);return}', '{open(i);return}')
 rep("const SHOW_DONE=true,", "const SHOW_DONE=false,")
